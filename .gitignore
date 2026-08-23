@@ -4,5 +4,3 @@ playwright-report/
 test-results/
 coverage/
 .DS_Store
-/.cursor/rules/ai-rules/
-/.clinerules/ai-rules/
