@@ -1,3 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="An interactive laboratory for exploring modern control-system techniques on an inverted pendulum.">
+<title>Control Lab — Control System Visualizer</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:sans-serif;background:#0d0d1a;color:#e0e0ff;min-height:100vh;padding:16px;max-width:900px;margin:0 auto}
@@ -41,6 +49,10 @@ canvas{display:block;border-radius:12px;background:#111128;border:1px solid #2a2
 .pb.pr{color:#ffb04a;border-color:#ffb04a}.pb.pr:hover{background:#ffb04a;color:#0d0d1a}
 .kfb{padding:6px 14px;font-size:12px;border:1.5px solid;border-radius:20px;cursor:pointer;background:transparent;font-weight:600}
 </style>
+</head>
+<body>
+<div id="root"></div>
+<template id="simulator-template">
 <h1>Control System Techniques Visualizer</h1>
 <p class="sub">Learn how various control methods keep an unstable inverted pendulum system balanced.</p>
 <div style="display:flex;justify-content:center;gap:clamp(8px,2vw,16px);flex-wrap:wrap;margin-bottom:8px;font-size:clamp(10px,1.3vw,12px);color:#7070aa"><span>Cart: <strong style="color:#b47eff">2 kg</strong></span><span>Pendulum: <strong style="color:#ff79c6">1 kg</strong></span><span>Rod: <strong style="color:#7eb8ff">1.5 m</strong></span><span>Gravity: <strong style="color:#34d399">9.81 m/s²</strong></span></div>
@@ -139,6 +151,7 @@ When tracking error e is positive and θ is positive, Kp increases (push harder)
 
 <div id="panel-manual" class="panel"><div class="info" style="border-color:#ffb04a"><strong>You be the controller!</strong> Arrow keys or buttons.</div><div class="ctrls"><button onclick="manReset()" style="color:#ffb04a;border-color:#ffb04a">Reset</button><button class="pb pl" onmousedown="ps('manual',-1)" ontouchstart="ps('manual',-1)">← Push</button><button class="pb pr" onmousedown="ps('manual',1)" ontouchstart="ps('manual',1)">Push →</button><span class="stat" id="man-st">θ:0.0°</span></div><canvas id="man-cv" width="640" height="280"></canvas><div class="gr"><canvas id="man-g1" width="310" height="120"></canvas><canvas id="man-g2" width="310" height="120"></canvas></div><div class="gr"><canvas id="man-poles" width="310" height="200"></canvas><canvas id="man-bode" width="310" height="200"></canvas></div><div class="lb"><h3>Pole Analysis</h3><span id="man-pole-txt"></span></div><div class="lb"><h3>Bode Analysis</h3><span id="man-bode-txt"></span></div><div class="lb"><h3>How Your Brain Works (as a controller)</h3><strong>Sensor:</strong> Your eyes — roughly 30Hz update rate, good spatial resolution but ~80ms visual processing delay.<br><strong>Controller:</strong> Your brain — pattern recognition, prediction, learned reflexes. Total reaction time ~200ms.<br><strong>Actuator:</strong> Your arm/hand — strong but imprecise. Can't apply exactly 42.7N.<br><br>The open-loop poles above show why this is hard: the pendulum has an unstable pole that doubles disturbances every ~0.3s. Your 200ms delay means the error has nearly doubled before you even start responding. Try it — the pendulum is harder to balance than any automated controller because you're fighting latency.</div></div>
 <div id="panel-learn" class="panel"><div class="info" style="border-color:#7effc0">Step through control theory concepts.</div><div class="step-row" id="ls-row"></div><div id="ls-out"></div></div>
+</template>
 <script>
 var PANELS=['pid','lqr','kf','pf','bb','mpc','fz','di','mrac','manual','learn'],ACT=null,AF,G=9.81,LL=1.5,MM=1,MC=2,DT=0.016;
 var DPR=Math.max(window.devicePixelRatio||1,2);
@@ -262,5 +275,7 @@ h:'<h3>11. Dynamic Inversion (Feedback Linearization)</h3><canvas id="di-cv2" wi
 ];
 function lesInit(){var r=document.getElementById('ls-row');r.innerHTML='';LS.forEach(function(l,i){var b=document.createElement('button');b.className='step-btn'+(i===0?' active-step':'');b.textContent=(i+1)+'. '+l.t;b.onclick=function(){lesShow(i);};r.appendChild(b);});lesShow(0);}
 function lesShow(i){document.querySelectorAll('.step-btn').forEach(function(b,j){b.classList.toggle('active-step',j===i);});document.getElementById('ls-out').innerHTML='<div class="lb">'+LS[i].h+'</div>';if(LS[i].draw)setTimeout(function(){document.querySelectorAll('#ls-out canvas').forEach(function(c){hiDpi(c);});LS[i].draw();},50);}
-show('pid');
 </script>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
