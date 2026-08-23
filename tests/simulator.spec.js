@@ -16,7 +16,13 @@ const controllerIds = [
 
 test('all simulator modes initialize and remain interactive', async ({ page }) => {
   const runtimeErrors = []
+  const failedResources = []
   page.on('pageerror', (error) => runtimeErrors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400) {
+      failedResources.push(`${response.status()} ${response.url()}`)
+    }
+  })
 
   await page.goto('/control-system-techniques-visualizer-web-app/')
 
@@ -46,4 +52,5 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
   }
 
   expect(runtimeErrors).toEqual([])
+  expect(failedResources).toEqual([])
 })
