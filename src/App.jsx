@@ -26,7 +26,7 @@ function App({ simulatorMarkup }) {
       throw new Error('The simulator engine failed to initialize.')
     }
 
-    window.show('pid')
+    window.show('lqr')
 
     return () => {
       window.cancelAnimationFrame(window.AF)
@@ -40,9 +40,15 @@ function App({ simulatorMarkup }) {
       </a>
 
       <header className="site-header">
-        <a className="brand" href="./">
+        <a className="brand" href="./" aria-label="Control System Techniques Visualizer">
           <BrandMark />
-          <h1>Control System Techniques Visualizer</h1>
+          <span className="brand-copy">
+            <h1>Control System Techniques Visualizer</h1>
+            <p>
+              Learn how various control methods keep an unstable inverted pendulum
+              system balanced.
+            </p>
+          </span>
         </a>
         <div className="header-actions">
           <span className="live-badge">
@@ -59,13 +65,6 @@ function App({ simulatorMarkup }) {
       <main>
         <section className="lab-section" id="simulator">
           <div className="simulator-frame">
-            <div className="frame-toolbar" aria-hidden="true">
-              <span>
-                <i />
-                Simulation running
-              </span>
-              <small>60 Hz physics engine</small>
-            </div>
             <div
               className="simulator-workspace"
               dangerouslySetInnerHTML={{ __html: simulatorMarkup }}
