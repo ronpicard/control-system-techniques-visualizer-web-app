@@ -279,9 +279,16 @@ test('plots render titles above canvases with visible white grids', async ({ pag
   expect(plotTexts['lqr-g1']).toEqual(expect.arrayContaining(['+45', '-45', 'Time →']))
   expect(plotTexts['lqr-g2']).toEqual(expect.arrayContaining(['Time →']))
   expect(plotTexts['lqr-poles']).toEqual(expect.arrayContaining(['Re', 'Im']))
+  // Axis scale numbers sit on the poles plot alongside Re/Im.
+  const poleTick = (plotTexts['lqr-poles'] || []).find((t) => /^-?\d+(\.\d+)?$/.test(t))
+  expect(poleTick).toBeTruthy()
+  expect(plotFonts['lqr-poles'][poleTick]).toBeGreaterThanOrEqual(30)
   expect(plotTexts['lqr-bode']).toEqual(
     expect.arrayContaining(['dB', 'ω (rad/s)', '0.01', '1', '100']),
   )
+  // Amplitude axis markers (signed dB extents); no on-plot PM/GM overlays.
+  expect(plotTexts['lqr-bode'].some((t) => /^[+-]?\d+$/.test(t))).toBe(true)
+  expect(plotTexts['lqr-bode'].every((t) => !/^PM:/.test(t) && !/^GM:/.test(t))).toBe(true)
   expect(plotTexts['kf-g1']).toEqual(
     expect.arrayContaining(['— True', '— Estimate', '· Measured', 'Time →']),
   )

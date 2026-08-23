@@ -71,18 +71,6 @@ describe('App', () => {
       )
     })
 
-    it('links to the repository source with a new tab', () => {
-      render(<App simulatorMarkup="<div />" />)
-
-      const sourceLink = screen.getByRole('link', { name: /view source/i })
-      expect(sourceLink).toHaveAttribute(
-        'href',
-        'https://github.com/ronpicard/control-system-techniques-visualizer-web-app',
-      )
-      expect(sourceLink).toHaveAttribute('target', '_blank')
-      expect(sourceLink).toHaveAttribute('rel', 'noreferrer')
-    })
-
     it('indicates the simulation is live without window-chrome chrome', () => {
       render(<App simulatorMarkup="<div />" />)
 
@@ -138,6 +126,38 @@ describe('App', () => {
         const r = Number.parseInt(stop.slice(1, 3), 16)
         const b = Number.parseInt(stop.slice(5, 7), 16)
         expect(b).toBeGreaterThan(r + 40)
+      }
+    })
+
+    it('scrolls background texture with cart position for a velocity frame of reference', () => {
+      const dPend = simulatorHtml.match(/function dPend\([\s\S]*?return c;\}/)
+      expect(dPend).not.toBeNull()
+      expect(dPend[0]).toMatch(/pxPerM/)
+      expect(dPend[0]).toMatch(/scroll=\(\(-s\.x\*pxPerM\)%maj\+maj\)%maj/)
+      expect(dPend[0]).toMatch(/c\.lineTo\(sx,railY\)/)
+      expect(dPend[0]).toMatch(/gScroll=\(\(-s\.x\*pxPerM\)%min\+min\)%min/)
+    })
+
+    it('keeps Kalman filter lesson Gaussians within the canvas', () => {
+      const lesson = simulatorHtml.match(
+        /\{t:'LQR \(Kalman Filters\)',draw:function\(\)\{[\s\S]*?\},h:/,
+      )
+      expect(lesson).not.toBeNull()
+      expect(lesson[0]).not.toMatch(/y\*sig\*80\*150/)
+
+      const scaleMatch = lesson[0].match(/py=H-30-y\*(\d+(?:\.\d+)?)/)
+      expect(scaleMatch).not.toBeNull()
+      const scale = Number(scaleMatch[1])
+      const canvasHeight = 200
+      const baseline = canvasHeight - 30
+      const peaks = [0.7, 1.1, 0.55].map(
+        (sig) => 1 / (sig * Math.sqrt(2 * Math.PI)),
+      )
+
+      for (const peak of peaks) {
+        const py = baseline - peak * scale
+        expect(py).toBeGreaterThanOrEqual(8)
+        expect(py).toBeLessThan(baseline)
       }
     })
   })

@@ -127,29 +127,6 @@ input[type='range'] {
   align-items: center;
 }
 
-.header-actions > a {
-  display: inline-flex;
-  gap: 0.4rem;
-  align-items: center;
-  color: #dcdee9;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.header-actions > a:hover {
-  color: var(--accent);
-}
-
-.header-actions svg {
-  width: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.7;
-}
-
 .live-badge {
   display: inline-flex;
   gap: 0.45rem;

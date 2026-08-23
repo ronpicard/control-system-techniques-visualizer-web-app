@@ -1,21 +1,10 @@
 import { useLayoutEffect } from 'react'
 
-const repositoryUrl =
-  'https://github.com/ronpicard/control-system-techniques-visualizer-web-app'
-
 function BrandMark() {
   return (
     <svg aria-hidden="true" viewBox="0 0 40 40">
       <path d="M7 28V12l13-7 13 7v16l-13 7-13-7Z" />
       <path d="M12 23c3.5 0 3.5-8 7-8s3.5 10 8 10" />
-    </svg>
-  )
-}
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M4 10h12M11 5l5 5-5 5" />
     </svg>
   )
 }
@@ -55,10 +44,6 @@ function App({ simulatorMarkup }) {
             <i />
             Interactive simulation
           </span>
-          <a href={repositoryUrl} target="_blank" rel="noreferrer">
-            View source
-            <ArrowIcon />
-          </a>
         </div>
       </header>
 
