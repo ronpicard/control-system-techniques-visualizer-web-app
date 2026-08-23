@@ -1,0 +1,7 @@
+/.cursor/rules/ai-rules/
+/.clinerules/ai-rules/
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store
