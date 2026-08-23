@@ -97,7 +97,7 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
     const shell = document.querySelector('.app-shell')
     return shell.getBoundingClientRect().width / window.innerWidth
   })
-  expect(shellWidthRatio).toBeGreaterThan(0.88)
+  expect(shellWidthRatio).toBeGreaterThan(0.95)
 
   const cartLook = await page.locator('#lqr-cv').evaluate((canvas) => {
     const context = canvas.getContext('2d')

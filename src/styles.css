@@ -65,7 +65,8 @@ input[type='range'] {
 }
 
 .app-shell {
-  width: min(100% - 40px, 1680px);
+  width: calc(100% - 40px);
+  max-width: none;
   margin: 0 auto;
 }
 
@@ -253,7 +254,7 @@ footer {
 
 @media (max-width: 720px) {
   .app-shell {
-    width: min(100% - 24px, 1680px);
+    width: calc(100% - 24px);
   }
 
   .site-header {

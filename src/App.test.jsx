@@ -25,13 +25,16 @@ describe('App', () => {
   })
 
   describe('shell layout', () => {
-    it('lets the app shell use most of a wide desktop viewport', () => {
-      const widthCaps = [...stylesCss.matchAll(/\.app-shell\s*\{[^}]*?width:\s*min\([^,]+,\s*(\d+)px\)/gs)].map(
-        (match) => Number(match[1]),
+    it('lets the app shell span nearly the full viewport width', () => {
+      const shellRules = [...stylesCss.matchAll(/\.app-shell\s*\{([^}]*)\}/gs)].map(
+        (match) => match[1],
       )
 
-      expect(widthCaps.length).toBeGreaterThanOrEqual(1)
-      expect(Math.min(...widthCaps)).toBeGreaterThanOrEqual(1500)
+      expect(shellRules.length).toBeGreaterThanOrEqual(1)
+      for (const rule of shellRules) {
+        expect(rule).toMatch(/width:\s*calc\(100%\s*-\s*\d+px\)/)
+        expect(rule).not.toMatch(/\d{4,}px/)
+      }
     })
 
     it('renders a compact brand header and the simulator workbench', () => {
