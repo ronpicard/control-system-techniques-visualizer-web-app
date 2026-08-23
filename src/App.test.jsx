@@ -96,25 +96,48 @@ describe('App', () => {
       expect(container.querySelector('.simulator-workspace')).toBeEmptyDOMElement()
     })
 
-    it('draws a blue cart body with circular wheels and a shorter pendulum', () => {
+    it('draws a compact cart under a taller unbalanced pendulum', () => {
       const wheelFn = simulatorHtml.match(/function wheel\(wx\)\{[^}]+\}/)
       const wheelY = simulatorHtml.match(
         /var wheelR=Math\.max\(\d+,Math\.round\(cartH\*[\d.]+\)\);[\s\S]*?var wheelY=railY-wheelR/,
       )
+      const cartW = simulatorHtml.match(
+        /var cartW=Math\.max\((\d+),Math\.round\(Math\.min\(W\*([\d.]+),(\d+)\)\)\)/,
+      )
       const rodLen = simulatorHtml.match(
         /var rl=Math\.max\((\d+),Math\.round\(Math\.min\(pivotY-\d+,H\*([\d.]+)\)\)\)/,
       )
+      const bobR = simulatorHtml.match(
+        /var bobR=Math\.max\((\d+),Math\.round\(Math\.min\(H\*([\d.]+),(\d+)\)\)\)/,
+      )
       const bodyStops = simulatorHtml.match(
         /body\.addColorStop\(0,'([^']+)'\);body\.addColorStop\(\.55,'([^']+)'\);body\.addColorStop\(1,'([^']+)'\)/,
+      )
+      const plantAspect = stylesCss.match(
+        /\.simulator-workspace\s+\.panel\s*>\s*canvas:first-of-type\s*\{[^}]*?aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/s,
+      )
+      const plantMaxHeight = stylesCss.match(
+        /\.simulator-workspace\s+\.panel\s*>\s*canvas:first-of-type\s*\{[^}]*?max-height:\s*min\(([^)]+)\)/s,
       )
 
       expect(wheelFn).not.toBeNull()
       expect(wheelFn[0]).toMatch(/c\.arc\(wx,wheelY,/)
       // Wheel bottoms rest on the rail top (center at railY − radius).
       expect(wheelY).not.toBeNull()
+      expect(cartW).not.toBeNull()
+      expect(Number(cartW[1])).toBeLessThanOrEqual(90)
+      expect(Number(cartW[2])).toBeLessThanOrEqual(0.13)
+      expect(Number(cartW[3])).toBeLessThanOrEqual(120)
       expect(rodLen).not.toBeNull()
-      expect(Number(rodLen[1])).toBeLessThanOrEqual(110)
-      expect(Number(rodLen[2])).toBeLessThanOrEqual(0.38)
+      expect(Number(rodLen[2])).toBeGreaterThanOrEqual(0.4)
+      expect(bobR).not.toBeNull()
+      expect(Number(bobR[1])).toBeLessThanOrEqual(12)
+      expect(Number(bobR[2])).toBeLessThanOrEqual(0.07)
+      expect(Number(bobR[3])).toBeLessThanOrEqual(16)
+      expect(plantAspect).not.toBeNull()
+      expect(Number(plantAspect[1]) / Number(plantAspect[2])).toBeGreaterThan(2.2)
+      expect(plantMaxHeight).not.toBeNull()
+      expect(plantMaxHeight[1]).toMatch(/240px/)
       expect(bodyStops).not.toBeNull()
       expect(bodyStops.slice(1)).toEqual(
         expect.arrayContaining([

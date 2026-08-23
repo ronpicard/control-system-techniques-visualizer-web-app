@@ -44,6 +44,8 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
   expect(plotBox).toBeTruthy()
   expect(polesBox).toBeTruthy()
   expect(cartBox.width).toBeGreaterThan(240)
+  expect(cartBox.height).toBeLessThanOrEqual(260)
+  expect(cartBox.width / cartBox.height).toBeGreaterThan(2.1)
   expect(plotBox.width).toBeGreaterThan(160)
   expect(polesBox.width).toBeGreaterThan(160)
 
@@ -87,8 +89,9 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
     }
     return { hits, cartWidthRatio: hits === 0 ? 0 : (maxX - minX) / width }
   })
-  expect(cartMetrics.hits).toBeGreaterThan(120)
-  expect(cartMetrics.cartWidthRatio).toBeGreaterThan(0.14)
+  expect(cartMetrics.hits).toBeGreaterThan(40)
+  expect(cartMetrics.cartWidthRatio).toBeGreaterThan(0.06)
+  expect(cartMetrics.cartWidthRatio).toBeLessThan(0.16)
 
   const shellWidthRatio = await page.evaluate(() => {
     const shell = document.querySelector('.app-shell')
@@ -100,11 +103,11 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
     const context = canvas.getContext('2d')
     const { width, height } = canvas
     const pixels = context.getImageData(0, 0, width, height).data
-    // Sample the left side of the cart body (avoid the center pivot highlight).
-    const yStart = Math.floor(height * 0.58)
-    const yEnd = Math.floor(height * 0.68)
-    const xStart = Math.floor(width * 0.38)
-    const xEnd = Math.floor(width * 0.46)
+    // Sample the left side of the compact cart body (avoid the center pivot highlight).
+    const yStart = Math.floor(height * 0.62)
+    const yEnd = Math.floor(height * 0.72)
+    const xStart = Math.floor(width * 0.445)
+    const xEnd = Math.floor(width * 0.485)
     let blueCartHits = 0
     let whiteCartHits = 0
     for (let y = yStart; y < yEnd; y += 1) {
@@ -126,10 +129,10 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
       }
     }
     // Circular wheels sit on the rail and leave dark disk pixels under the cart.
-    const wheelYStart = Math.floor(height * 0.68)
-    const wheelYEnd = Math.floor(height * 0.78)
-    const wheelXStart = Math.floor(width * 0.38)
-    const wheelXEnd = Math.floor(width * 0.48)
+    const wheelYStart = Math.floor(height * 0.7)
+    const wheelYEnd = Math.floor(height * 0.8)
+    const wheelXStart = Math.floor(width * 0.455)
+    const wheelXEnd = Math.floor(width * 0.49)
     let darkWheelHits = 0
     for (let y = wheelYStart; y < wheelYEnd; y += 1) {
       for (let x = wheelXStart; x < wheelXEnd; x += 1) {
@@ -142,9 +145,9 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
     }
     return { blueCartHits, whiteCartHits, darkWheelHits }
   })
-  expect(cartLook.blueCartHits).toBeGreaterThan(80)
+  expect(cartLook.blueCartHits).toBeGreaterThan(20)
   expect(cartLook.whiteCartHits).toBeLessThan(20)
-  expect(cartLook.darkWheelHits).toBeGreaterThan(20)
+  expect(cartLook.darkWheelHits).toBeGreaterThan(8)
 
   for (const controllerId of controllerIds.filter((id) => id !== 'lqr')) {
     await page.locator(`#btn-${controllerId}`).click()

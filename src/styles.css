@@ -197,8 +197,8 @@ input[type='range'] {
 }
 
 .simulator-workspace .panel.active {
-  gap: 0.9rem;
-  padding: 1.05rem 0 0;
+  gap: 0.65rem;
+  padding: 0.85rem 0 0;
   border-top: 1px solid var(--line);
 }
 
@@ -226,7 +226,10 @@ input[type='range'] {
 }
 
 .simulator-workspace .panel > canvas:first-of-type {
-  aspect-ratio: 16 / 9;
+  /* Wide, short plant view so Push / sliders stay on-screen with the cart. */
+  aspect-ratio: 2.6 / 1;
+  max-height: min(32vh, 240px);
+  margin-bottom: 0.35rem;
 }
 
 .simulator-workspace .gr canvas {

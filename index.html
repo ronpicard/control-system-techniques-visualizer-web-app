@@ -188,16 +188,16 @@ c.clearRect(0,0,W,H);
 var sky=c.createLinearGradient(0,0,0,H);
 sky.addColorStop(0,'#15161f');sky.addColorStop(1,'#0e0f16');
 c.fillStyle=sky;c.fillRect(0,0,W,H);
-var cartW=Math.max(156,Math.round(Math.min(W*0.22,220)));
-var cartH=Math.round(cartW*0.3);
-var wheelR=Math.max(9,Math.round(cartH*0.38));
-var railH=Math.max(8,Math.round(cartH*0.28));
+var cartW=Math.max(72,Math.round(Math.min(W*0.11,110)));
+var cartH=Math.round(cartW*0.28);
+var wheelR=Math.max(6,Math.round(cartH*0.4));
+var railH=Math.max(6,Math.round(cartH*0.32));
 var railY=Math.round(H*0.78);
 var wheelY=railY-wheelR;
 var cx=W/2,cartX=cx-cartW/2,cartY=wheelY-cartH;
-var pivotY=cartY+Math.round(cartH*0.38);
-var rl=Math.max(100,Math.round(Math.min(pivotY-48,H*0.36)));
-var bobR=Math.max(15,Math.round(cartW*0.1));
+var pivotY=cartY+Math.round(cartH*0.4);
+var rl=Math.max(72,Math.round(Math.min(pivotY-18,H*0.44)));
+var bobR=Math.max(9,Math.round(Math.min(H*0.055,14)));
 var px=cx+rl*Math.sin(s.th),py=pivotY-rl*Math.cos(s.th);
 p.el._pend={cx:cx,cy:railY,rl:rl,pivotY:pivotY};
 // World texture scrolls with cart position so velocity has a frame of reference.
@@ -218,19 +218,19 @@ c.fillStyle='#6f849b';c.fillRect(0,railY,W,2);
 c.fillStyle='#162433';c.fillRect(0,railY+railH-2,W,2);
 c.strokeStyle='rgba(180,210,255,.28)';c.lineWidth=1;
 for(var tx=scroll-maj;tx<W+maj;tx+=min){c.beginPath();c.moveTo(tx,railY+2);c.lineTo(tx,railY+railH-2);c.stroke();}
-c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.roundRect(cartX+8,railY+2,cartW-16,6,3);c.fill();
-c.strokeStyle=col;c.lineWidth=Math.max(5,cartW*0.045);c.lineCap='round';
+c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.roundRect(cartX+4,railY+2,cartW-8,5,2);c.fill();
+c.strokeStyle=col;c.lineWidth=Math.max(4,Math.min(6,cartW*0.07));c.lineCap='round';
 c.beginPath();c.moveTo(cx,pivotY);c.lineTo(px,py);c.stroke();
 c.beginPath();c.arc(px,py,bobR,0,Math.PI*2);c.fillStyle=col;c.fill();
 c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.arc(px-bobR*0.28,py-bobR*0.28,bobR*0.38,0,Math.PI*2);c.fill();
 var body=c.createLinearGradient(0,cartY,0,cartY+cartH);
 body.addColorStop(0,'#9ec8ff');body.addColorStop(.55,'#5a9fd4');body.addColorStop(1,'#3a7ab0');
-c.fillStyle=body;c.beginPath();c.roundRect(cartX,cartY,cartW,cartH,Math.max(7,cartW*0.06));c.fill();
-c.fillStyle='rgba(180,220,255,.4)';c.fillRect(cartX+10,cartY+3,cartW-20,2);
+c.fillStyle=body;c.beginPath();c.roundRect(cartX,cartY,cartW,cartH,Math.max(5,cartW*0.08));c.fill();
+c.fillStyle='rgba(180,220,255,.4)';c.fillRect(cartX+6,cartY+2,cartW-12,2);
 function wheel(wx){c.fillStyle='#1a2330';c.beginPath();c.arc(wx,wheelY,wheelR,0,Math.PI*2);c.fill();c.fillStyle='#2c3a4d';c.beginPath();c.arc(wx,wheelY,wheelR*0.55,0,Math.PI*2);c.fill();c.fillStyle='#7eb8ff';c.beginPath();c.arc(wx,wheelY,wheelR*0.28,0,Math.PI*2);c.fill();}
 wheel(cartX+cartW*0.22);wheel(cartX+cartW*0.78);
-c.fillStyle='#1c2836';c.beginPath();c.arc(cx,pivotY,Math.max(7,cartW*0.055),0,Math.PI*2);c.fill();
-c.fillStyle='#d5deea';c.beginPath();c.arc(cx,pivotY,Math.max(4,cartW*0.028),0,Math.PI*2);c.fill();
+c.fillStyle='#1c2836';c.beginPath();c.arc(cx,pivotY,Math.max(5,cartW*0.07),0,Math.PI*2);c.fill();
+c.fillStyle='#d5deea';c.beginPath();c.arc(cx,pivotY,Math.max(3,cartW*0.035),0,Math.PI*2);c.fill();
 function arrow(ax,ay,dir,len,stroke,dashed){if(len<8)return;c.save();c.strokeStyle=stroke;c.fillStyle=stroke;c.lineWidth=2.5;if(dashed)c.setLineDash([5,4]);c.beginPath();c.moveTo(ax,ay);c.lineTo(ax+dir*len,ay);c.stroke();c.setLineDash([]);c.beginPath();c.moveTo(ax+dir*len,ay-5);c.lineTo(ax+dir*(len+9),ay);c.lineTo(ax+dir*len,ay+5);c.fill();c.restore();}
 if(Math.abs(F)>.5){var d=Math.sign(F),l=Math.min(Math.abs(F)*1.1,cartW);arrow(cx+d*(cartW/2+4),cartY+cartH*0.5,d,l,'rgba(126,184,255,.9)',false);c.fillStyle='rgba(126,184,255,.8)';c.font='11px sans-serif';c.textAlign='center';c.fillText(Math.abs(F).toFixed(0)+' N',cx+d*(cartW/2+4+l/2),cartY+cartH*0.5-10);}
 ext=ext||0;if(Math.abs(ext)>.5){var d2=Math.sign(ext),l2=Math.min(Math.abs(ext)*1.3,cartW*1.05);arrow(cx+d2*(cartW/2+4),cartY-10,d2,l2,'rgba(255,200,60,.9)',true);c.fillStyle='rgba(255,200,60,.85)';c.font='11px sans-serif';c.textAlign='center';c.fillText(Math.abs(ext).toFixed(0)+' N',cx+d2*(cartW/2+4+l2/2),cartY-20);}
