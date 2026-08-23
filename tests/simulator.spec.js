@@ -27,10 +27,12 @@ test('all simulator modes initialize and remain interactive', async ({ page }) =
   await page.goto('/control-system-techniques-visualizer-web-app/')
 
   await expect(
-    page.getByRole('heading', { name: /see control theory.*come alive/i }),
+    page.getByRole('heading', { name: 'Control System Techniques Visualizer' }),
   ).toBeVisible()
+  await expect(page.locator('.lab-title')).toHaveCount(0)
   await expect(page.locator('#btn-pid')).toHaveClass(/active/)
   await expect(page.locator('#panel-pid')).toBeVisible()
+  await expect(page.locator('#pid-cv')).toBeVisible()
 
   await page.locator('#panel-pid .pb.pr').dispatchEvent('mousedown')
   await page.waitForTimeout(120)

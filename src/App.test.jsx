@@ -18,19 +18,26 @@ describe('App', () => {
   })
 
   describe('shell layout', () => {
-    it('renders the brand, hero, workbench and footer sections', () => {
+    it('renders a compact brand header and the simulator workbench', () => {
       render(<App simulatorMarkup={simulatorMarkup} />)
 
       expect(
-        screen.getByRole('link', { name: 'Control Lab home' }),
-      ).toBeInTheDocument()
-      expect(
         screen.getByRole('heading', {
-          name: /see control theory.*come alive/i,
+          name: 'Control System Techniques Visualizer',
         }),
       ).toBeInTheDocument()
-      expect(screen.getByText('Inverted pendulum playground')).toBeInTheDocument()
-      expect(screen.getByText('Controller workbench')).toBeInTheDocument()
+      expect(
+        screen.getByRole('link', {
+          name: 'Control System Techniques Visualizer',
+        }),
+      ).toBeInTheDocument()
+      expect(screen.getAllByText('Control System Techniques Visualizer')).toHaveLength(2)
+      expect(
+        screen.queryByRole('heading', {
+          name: /see control theory.*come alive/i,
+        }),
+      ).not.toBeInTheDocument()
+      expect(screen.queryByText('Controller workbench')).not.toBeInTheDocument()
       expect(
         screen.getByText(/Built for curious minds, control engineers/),
       ).toBeInTheDocument()
@@ -55,15 +62,6 @@ describe('App', () => {
       )
       expect(sourceLink).toHaveAttribute('target', '_blank')
       expect(sourceLink).toHaveAttribute('rel', 'noreferrer')
-    })
-
-    it('describes the featured techniques', () => {
-      const { container } = render(<App simulatorMarkup="<div />" />)
-
-      const features = container.querySelector('[aria-label="Application features"]')
-      expect(features).toHaveTextContent('11 techniques')
-      expect(features).toHaveTextContent('Live physics')
-      expect(features).toHaveTextContent('Interactive lessons')
     })
 
     it('indicates the simulation is live', () => {

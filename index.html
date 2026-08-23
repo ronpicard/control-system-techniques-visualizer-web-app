@@ -29,21 +29,21 @@ button.active{color:#0d0d1a!important;border-color:transparent!important}
 #btn-learn{color:#7effc0;border-color:#7effc0}#btn-learn.active{background:#7effc0}
 canvas{display:block;border-radius:12px;background:#111128;border:1px solid #2a2a4a;margin-bottom:8px;width:100%;max-width:640px}
 .panel{display:none;flex-direction:column;gap:10px}.panel.active{display:flex}
-.info{font-size:13px;color:#9090cc;line-height:1.6;padding:8px 12px;background:#161630;border-radius:8px;border-left:3px solid}
+.info{font-size:13px;color:#c0c8e8;line-height:1.6;padding:8px 12px;background:#161630;border-radius:8px;border-left:3px solid}
 .ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.ctrls label{font-size:12px;color:#7070aa;min-width:30px}
+.ctrls label{font-size:12px;color:#b0b8d8;min-width:30px}
 .ctrls button{padding:6px 14px;font-size:12px}
-.stat{font-size:12px;color:#9090cc;background:#161630;padding:4px 10px;border-radius:6px}
+.stat{font-size:12px;color:#d0d6f0;background:#161630;padding:4px 10px;border-radius:6px}
 .sg{display:flex;align-items:center;gap:6px}
 .sg input[type=range]{width:90px;accent-color:#7eb8ff}
-.sg .vl{font-size:11px;color:#7eb8ff;min-width:36px}
+.sg .vl{font-size:11px;color:#9ec8ff;min-width:36px}
 .gr{display:flex;gap:8px;flex-wrap:wrap}.gr canvas{flex:1;min-width:200px;max-width:310px}
-.lb{background:#161630;border-radius:8px;padding:10px 14px;border:1px solid #2a2a4a;font-size:13px;line-height:1.7;color:#b0b0dd}
-.lb h3{color:#c0aaff;font-size:14px;margin-bottom:6px;font-weight:500}
-.lb em{color:#7effc0;font-style:normal}
-.lb code{background:#0d0d1a;padding:2px 6px;border-radius:4px;font-size:12px;color:#ffb04a}
+.lb{background:#161630;border-radius:8px;padding:10px 14px;border:1px solid #3a3a6a;font-size:13px;line-height:1.7;color:#d0d6f0}
+.lb h3{color:#e0d4ff;font-size:14px;margin-bottom:6px;font-weight:500}
+.lb em{color:#9effd0;font-style:normal}
+.lb code{background:#0d0d1a;padding:2px 6px;border-radius:4px;font-size:12px;color:#ffc36e}
 .step-row{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.step-btn{padding:5px 12px;font-size:12px;border-radius:14px;cursor:pointer;border:1px solid #7effc0;color:#7effc0;background:transparent}
+.step-btn{padding:5px 12px;font-size:12px;border-radius:14px;cursor:pointer;border:1px solid #7effc0;color:#b8ffe0;background:transparent}
 .step-btn.active-step{background:#7effc0;color:#0d0d1a}
 .pb{padding:6px 14px;font-size:12px;border:1.5px solid;border-radius:20px;cursor:pointer;background:transparent;user-select:none}
 .pb.pl{color:#ff7e7e;border-color:#ff7e7e}.pb.pl:hover{background:#ff7e7e;color:#0d0d1a}
@@ -56,8 +56,8 @@ canvas{display:block;border-radius:12px;background:#111128;border:1px solid #2a2
 <template id="simulator-template">
 <h1>Control System Techniques Visualizer</h1>
 <p class="sub">Learn how various control methods keep an unstable inverted pendulum system balanced.</p>
-<div style="display:flex;justify-content:center;gap:clamp(8px,2vw,16px);flex-wrap:wrap;margin-bottom:8px;font-size:clamp(10px,1.3vw,12px);color:#7070aa"><span>Cart: <strong style="color:#b47eff">2 kg</strong></span><span>Pendulum: <strong style="color:#ff79c6">1 kg</strong></span><span>Rod: <strong style="color:#7eb8ff">1.5 m</strong></span><span>Gravity: <strong style="color:#34d399">9.81 m/s²</strong></span></div>
-<div style="display:flex;justify-content:center;margin-bottom:12px"><div class="sg" style="background:#161630;padding:6px 14px;border-radius:10px"><label style="font-size:12px;color:#7070aa">Friction</label><input type="range" min="0" max="3" value="1.5" step="0.1" id="fric" style="width:120px" oninput="document.getElementById('fv').textContent=parseFloat(this.value).toFixed(1)"><span class="vl" id="fv">1.5</span><span style="font-size:10px;color:#5a5a8a;margin-left:2px">Ns/m</span></div></div>
+<div style="display:flex;justify-content:center;gap:clamp(8px,2vw,16px);flex-wrap:wrap;margin-bottom:8px;font-size:clamp(10px,1.3vw,12px);color:#a8b0d0"><span>Cart: <strong style="color:#c9a6ff">2 kg</strong></span><span>Pendulum: <strong style="color:#ff9ad4">1 kg</strong></span><span>Rod: <strong style="color:#9ec8ff">1.5 m</strong></span><span>Gravity: <strong style="color:#5aefb8">9.81 m/s²</strong></span></div>
+<div style="display:flex;justify-content:center;margin-bottom:12px"><div class="sg" style="background:#161630;padding:6px 14px;border-radius:10px"><label style="font-size:12px;color:#b0b8d8">Friction</label><input type="range" min="0" max="3" value="1.5" step="0.1" id="fric" style="width:120px" oninput="document.getElementById('fv').textContent=parseFloat(this.value).toFixed(1)"><span class="vl" id="fv">1.5</span><span style="font-size:10px;color:#9098b8;margin-left:2px">Ns/m</span></div></div>
 <div class="btn-row">
 <button id="btn-pid" onclick="show('pid')">PID Controller</button>
 <button id="btn-lqr" onclick="show('lqr')">LQR (Optimal)</button>
