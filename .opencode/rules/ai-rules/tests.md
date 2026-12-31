@@ -1,7 +1,0 @@
-
-# Tests
-
-- Write the failing tests for the requirement first, then write the code to make them pass.
-- Behavior changes require added or updated unit tests, then run the project's test command.
-- Never make a test pass by weakening an assertion, skipping or deleting the test, widening a type, or suppressing a lint rule.
-- Report every failing test and every relevant check not run. Never describe an unrun test as passing.
